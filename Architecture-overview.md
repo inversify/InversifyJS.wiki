@@ -75,7 +75,7 @@ var foobar = kernel.get<FooBarInterface>("FooBarInterface");
 ```
 The preceding code snippet will generate a new Context and a new Plan. The plan will contain a RootRequest with a null Target and two child Requests:
 - The first child requests represents a dependency on `FooInterface` and its target is the constructor argument named `foo`.
-- The second child requests represents a dependency on `BarInterface` and its target is the constructor argument named `foo`.
+- The second child requests represents a dependency on `BarInterface` and its target is the constructor argument named `bar`.
 
 The following diagram can help you to understand the shape of a resolution Context and how all its internal parts reference each other:
 
