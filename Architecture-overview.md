@@ -77,7 +77,7 @@ The preceding code snippet will generate a new Context and a new Plan. The plan 
 - The first child requests represents a dependency on `FooInterface` and its target is the constructor argument named `foo`.
 - The second child requests represents a dependency on `BarInterface` and its target is the constructor argument named `foo`.
 
-The following diagram can help you to understand the shape of a resolution Context and how all its internal parts are reference each other:
+The following diagram can help you to understand the shape of a resolution Context and how all its internal parts reference each other:
 
 ![](http://i.imgur.com/NSSbPWy.png)
 
