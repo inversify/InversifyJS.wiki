@@ -1,4 +1,4 @@
-I'm going to share with you my plans for `2.0. I was thinking about finishing the `2.0` branch and doing a massive pull request but I changed my mind...
+I'm going to share with you my plans for `2.0`. I was thinking about finishing the `2.0` branch and doing a massive pull request but I changed my mind...
  
 I'm going to use the `2.0` branch just as a reference and I'm going to be working on a fork to do small merges.
 
@@ -48,7 +48,7 @@ src/
 ```
 - **Initial implementation of the activation process**. Before we can inject we need to add some metadata, this metadata is created during the activation process and includes classes like [`Metadata`](https://github.com/remojansen/InversifyJS/blob/master/src/activation/metadata.ts) and [`Target`](target.ts).
 - **Initial implementation of the planning process**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
-- **Initial implementation of the resolution plan**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
+- **Initial implementation of the resolution process**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
 ## 1.4
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
