@@ -155,12 +155,15 @@ var Warrior = (function () {
     return Inject("IKatana", "IShuriken")(Warrior);
 })();
 ```
+#### Step 2: Create and configure a Kernel
 ```
 var kernel = new Kernel();
+
 kernel.bind(new Binding("IKatana", Katana, Scope.Transient));
 kernel.bind(new Binding("IShuriken", Shuriken, Scope.Singleton));
 kernel.bind(new Binding("IWarrior", Warrior));
 ```
+#### Step 3: Resolve dependencies
 ```
 var ninja = kernel.resolve("IWarrior");
 ninja.fight(); // The ninja has a Katana and a Shuriken! 
