@@ -70,13 +70,13 @@ class Warrior implements IWarrior {
 ```
 #### Step 3: Create and configure a Kernel
 ```
-import { Kernel, TypeBinding, TypeBindingScopeEnum } from "inversify";
+import { Kernel, TypeBinding as Binding, TypeBindingScopeEnum as Scope } from "inversify";
 
 var kernel = new Kernel();
 
-kernel.bind(new TypeBinding<IKatana>("IKatana", Katana, TypeBindingScopeEnum.Transient));
-kernel.bind(new TypeBinding<IShuriken>("IShuriken", Shuriken, TypeBindingScopeEnum.Singleton));
-kernel.bind(new TypeBinding<IWarrior >("IWarrior ", Warrior));
+kernel.bind(new Binding<IKatana>("IKatana", Katana, Scope.Transient));
+kernel.bind(new Binding<IShuriken>("IShuriken", Shuriken, Scope.Singleton));
+kernel.bind(new Binding<IWarrior>("IWarrior ", Warrior));
 ```
 
 ### Step 4: Resolve dependencies
