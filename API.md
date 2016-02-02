@@ -1,4 +1,4 @@
-# Basic injection
+# Basic injection (ES6)
 
 To work with InversifyJS you need to write code that adheres to the [SOLID principles](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). All the SOLID principles are important but the most important one is the **Dependency inversion principle**:
 
@@ -106,3 +106,59 @@ If you run the example in console you will the following in console:
 ```
 
 This means that the `IKatana` and `IShuriken` were successfully resolved and injected into `Warrior`.
+
+## Basic Injection (ES5)
+
+```
+var inversify = require("inversify");
+
+var Kernel = inversify.Kernel;
+var Binding = inversify.TypeBinding;
+var Scope = inversify.TypeBindingScopeEnum;
+var Inject = inversify.Inject;
+
+var Katana = (function () {
+    function Katana() {
+        this.power = 5;
+    }
+    Katana.prototype.hit = function () {
+        // some logic...
+        return true;
+    };
+    return Katana;
+})();
+
+var Shuriken = (function () {
+    function Shuriken() {
+        this.power = 1;
+    }
+    Shuriken.prototype.throw = function () {
+        // some logic...
+        return true;
+    };
+    return Shuriken;
+})();
+
+var Warrior = (function () {
+    function Warrior(katana, shuriken) {
+        this._katana = katana;
+        this._shuriken = shuriken;
+    }
+    Warrior.prototype.fight = function (enemyDistance, enemySkillLevel) {
+        if (this._katana.hit())
+            console.log("Hit by Katana!");
+        if (this._shuriken.throw())
+            console.log("Hit by Shuriken!");
+        return true;
+    };
+    return Inject("IKatana", "IShuriken")(Warrior);
+})();
+
+var kernel = new Kernel();
+kernel.bind(new Binding("IKatana", Katana, Scope.Transient));
+kernel.bind(new Binding("IShuriken", Shuriken, Scope.Singleton));
+kernel.bind(new Binding("IWarrior", Warrior));
+
+var ninja = kernel.resolve("IWarrior");
+ninja.fight(); // The ninja has a Katana and a Shuriken! 
+```
