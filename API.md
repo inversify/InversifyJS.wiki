@@ -1,4 +1,4 @@
-### Basic injection
+# Basic injection
 
 To work with InversifyJS you need to write code that adheres to the [SOLID principles](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). All the SOLID principles are important but the most important one is the **Dependency inversion principle**:
 
