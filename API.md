@@ -109,6 +109,7 @@ This means that the `IKatana` and `IShuriken` were successfully resolved and inj
 
 ## Basic Injection (ES5)
 
+#### Step 1: Declare classes an dependencies using the Inject decorator
 ```
 var inversify = require("inversify");
 
@@ -153,12 +154,14 @@ var Warrior = (function () {
     };
     return Inject("IKatana", "IShuriken")(Warrior);
 })();
-
+```
+```
 var kernel = new Kernel();
 kernel.bind(new Binding("IKatana", Katana, Scope.Transient));
 kernel.bind(new Binding("IShuriken", Shuriken, Scope.Singleton));
 kernel.bind(new Binding("IWarrior", Warrior));
-
+```
+```
 var ninja = kernel.resolve("IWarrior");
 ninja.fight(); // The ninja has a Katana and a Shuriken! 
 ```
