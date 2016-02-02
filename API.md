@@ -1,6 +1,11 @@
 ### Basic injection
 
-To work with InversifyJS you need to write code that adheres to the [SOLID principles](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). You need to depend on abstractions (interfaces)
+To work with InversifyJS you need to write code that adheres to the [SOLID principles](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). All the SOLID principles are important but the most important one is the **Dependency inversion principle**:
+
+> Depend upon Abstractions. Do not depend upon concretions.
+
+This means that a class should depend on interfaces (abstractions) not classes (concretions).
+
 #### Step 1: Declare your interfaces
 ```
 interface IKatana {
