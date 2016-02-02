@@ -2,13 +2,11 @@ I'm going to share with you my plans for `2.0`. I was thinking about finishing t
  
 I'm going to use the `2.0` branch just as a reference and I'm going to be working on a fork to do small merges.
 
-So instead of doing a massive pull request to move from `1.x` to `2.0`, I would like to move from the current version to `2.0` slowly.
-
-The roadmap in my head looks as follows:
+So instead of doing a massive release, I would like split the 2.0 release in a few releases:
 
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
-## 1.4
+## 2-alpha.0.0
 - **Change folder structure to allow the project to grow with ease**. At the moment al source files are in one folder but it will soon change to some subfolders.
 ```
 src/
@@ -50,20 +48,17 @@ src/
 - **Initial implementation of the planning process**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **Initial implementation of the resolution process**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
-## 1.5
+## 2-alpha.1.0
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
 - **Meaningful error for cyclic dependencies** `Type X has a cyclic dependency on type Y`
 - **Parent kernel support** `new Kernel(parentKernel)`
 
-## 1.6
+## 2-alpha.2.0
 - **Value injection**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **Factory injection**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
-## 1.x
-- **??**
-
-## 2.0
+## 2-alpha.3.0
 - **Allow multiple bindings with the same identifier**
 ```
 kernel.bind(new Binding<IWeapon>("IWeapon").to(Katana));
@@ -131,7 +126,7 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
 @inject("IWeapon[]")
 ```
 
-## 2.1
+## 2-alpha.4.0
 - **Contextual bindings**
 ```
 .when(request => { return request.target.name.equal("katana") })
@@ -141,14 +136,14 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
 - **@Provides**
 - **@Type**
 
-## 2.2
+## 2-alpha.5.0
 - **Nested context** when using `when(request => {})` the requests object will provide access to the `depth`, `parentContext` & `parentRequest` values.
 ```
 when(request => { return request.parentRequests.target.name.equal("katana") })
 ```
-My plan is to implement 1.3 and then I will start creating tickets and accepting pull requests for all the other releases. 
+My plan is to implement 2-alpha.0.0 and then I will start creating milestones and issues so anyone can send a PR.
 
-I think guys is really important that we spend the time necessary to create a good architecture don't be afraid to ask for advice from the community.
+I think is really important that we spend the time necessary to create a good architecture and put in place automated processes that will help us to ensure that people can trust the library.
 
 I'm going to document the [glossary](https://github.com/inversify/InversifyJS/wiki/Glossary) and an [architecture overview](https://github.com/inversify/InversifyJS/wiki/Architecture-overview).
 
