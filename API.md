@@ -70,7 +70,13 @@ class Warrior implements IWarrior {
 ```
 #### Step 3: Create and configure a Kernel
 ```
-import { Kernel, TypeBinding as Binding, TypeBindingScopeEnum as Scope } from "inversify";
+import { Kernel, TypeBinding, TypeBindingScopeEnum } from "inversify";
+
+// Creating aliases to make code shorter
+// we are working on a better binding fluent interface
+// Check the road map to find out more
+var Binding = TypeBinding ;
+var TypeBindingScopeEnum  = Scope;
 
 var kernel = new Kernel();
 
