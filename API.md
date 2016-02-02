@@ -83,7 +83,7 @@ import { Kernel, TypeBinding, TypeBindingScopeEnum } from "inversify";
 // Check the road map to find out more
 
 var Binding = TypeBinding ;
-var TypeBindingScopeEnum  = Scope;
+var Scope = TypeBindingScopeEnum;
 
 var kernel = new Kernel();
 
