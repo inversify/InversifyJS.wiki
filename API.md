@@ -1,5 +1,6 @@
 ### Basic injection
 
+To work with InversifyJS you need to write code that adheres to the [SOLID principles](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). You need to depend on abstractions (interfaces)
 #### Step 1: Declare your interfaces
 ```
 interface IKatana {
@@ -72,8 +73,8 @@ class Warrior implements IWarrior {
 ```
 import { Kernel, TypeBinding, TypeBindingScopeEnum } from "inversify";
 
-// Creating aliases to make code shorter
-// we are working on a better binding fluent interface
+// Creating aliases to make code shorter we are 
+// working on a better binding fluent interface
 // Check the road map to find out more
 
 var Binding = TypeBinding ;
@@ -86,7 +87,7 @@ kernel.bind(new Binding<IShuriken>("IShuriken", Shuriken, Scope.Singleton));
 kernel.bind(new Binding<IWarrior>("IWarrior ", Warrior));
 ```
 
-### Step 4: Resolve dependencies
+#### Step 4: Resolve dependencies
 ```
 var ninja = kernel.resolve<IWarrior>("IWarrior");
 
