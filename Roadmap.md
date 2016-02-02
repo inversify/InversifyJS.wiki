@@ -8,7 +8,7 @@ The roadmap in my head looks as follows:
 
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
-## 1.3
+## 1.4
 - **Change folder structure to allow the project to grow with ease**. At the moment al source files are in one folder but it will soon change to some subfolders.
 ```
 src/
@@ -50,12 +50,12 @@ src/
 - **Initial implementation of the planning process**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **Initial implementation of the resolution process**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
-## 1.4
+## 1.5
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
 - **Meaningful error for cyclic dependencies** `Type X has a cyclic dependency on type Y`
 - **Parent kernel support** `new Kernel(parentKernel)`
 
-## 1.5
+## 1.6
 - **Value injection**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **Factory injection**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
