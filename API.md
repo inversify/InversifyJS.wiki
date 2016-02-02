@@ -66,10 +66,9 @@ class Warrior implements IWarrior {
         this._shuriken = shuriken;
     }
 
-    public fight (enemyDistance : number, enemySkillLevel : number) {
-       // somefighting logic...
-       this._katana.hit();
-       this._shuriken.throw();
+    public fight () {
+       if(this._katana.hit()) console.log("Hit by Katana!");
+       if(this._shuriken.throw()) console.log("Hit by Shuriken!");
        return true;
     }
 }
@@ -89,12 +88,21 @@ var kernel = new Kernel();
 
 kernel.bind(new Binding<IKatana>("IKatana", Katana, Scope.Transient));
 kernel.bind(new Binding<IShuriken>("IShuriken", Shuriken, Scope.Singleton));
-kernel.bind(new Binding<IWarrior>("IWarrior ", Warrior));
+kernel.bind(new Binding<IWarrior>("IWarrior", Warrior));
 ```
 
 #### Step 4: Resolve dependencies
 ```
 var ninja = kernel.resolve<IWarrior>("IWarrior");
 
-ninja.fight(); // The ninja has a Katana and a Shuriken! 
+ninja.fight();
 ```
+
+If you run the example in console you will the following in console:
+
+```
+"Hit by Katana!"
+"Hit by Shuriken!"
+```
+
+This means that the `IKatana` and `IShuriken` were successfully resolved and injected into `Warrior`.
