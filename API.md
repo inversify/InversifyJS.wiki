@@ -75,6 +75,7 @@ import { Kernel, TypeBinding, TypeBindingScopeEnum } from "inversify";
 // Creating aliases to make code shorter
 // we are working on a better binding fluent interface
 // Check the road map to find out more
+
 var Binding = TypeBinding ;
 var TypeBindingScopeEnum  = Scope;
 
