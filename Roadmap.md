@@ -49,7 +49,7 @@ src/
 - **[Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
 ## [2.0.0-alpha.1](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.1)
-- **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
+- **[Fluent binding interface #88](https://github.com/inversify/InversifyJS/issues/88)**. `kernel.bind<X>("X").to().inTransientScope()`
 - **[Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
 - **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Cannot resolve 'BarInterface': it is likely that you forgot to register this type.`
 - **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
