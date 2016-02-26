@@ -2,7 +2,7 @@ I'm going to share with you my plans for `2.0`. I was thinking about finishing t
  
 I'm going to use the `2.0` branch just as a reference and I'm going to be working on a fork to do small merges.
 
-So instead of doing a massive release, I would like split the 2.0 release in a few releases:
+So instead of doing a massive release, I would like split the 2.0 release in a few alpha-releases:
 
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
