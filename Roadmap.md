@@ -51,7 +51,7 @@ src/
 ## 2.0.0-alpha.1
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
 - **[Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
-- **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Type X has a cyclic dependency on type Y`
+- **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Cannot resolve 'BarInterface': it is likely that you forgot to register this type.`
 - **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
 
 ## 2.0.0-alpha.2
