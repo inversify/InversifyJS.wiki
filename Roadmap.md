@@ -6,7 +6,7 @@ So instead of doing a massive release, I would like split the 2.0 release in a f
 
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
-## 2.0.0-alpha.0
+## [2.0.0-alpha.0](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.0)
 - **Change folder structure to allow the project to grow with ease**. At the moment al source files are in one folder but it will soon change to some subfolders.
 ```
 src/
@@ -48,13 +48,13 @@ src/
 - **[Initial implementation of the planning process #81](https://github.com/inversify/InversifyJS/issues/81)**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **[Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
-## 2.0.0-alpha.1
+## [2.0.0-alpha.1](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.1)
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
 - **[Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
 - **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Cannot resolve 'BarInterface': it is likely that you forgot to register this type.`
 - **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
 
-## 2.0.0-alpha.2
+## [2.0.0-alpha.2](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
 - **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
