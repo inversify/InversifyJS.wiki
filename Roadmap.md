@@ -57,6 +57,8 @@ src/
 ## [2.0.0-alpha.2](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
 - **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
+- **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
+- **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 - **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
 ## 2.0.0-alpha.3
