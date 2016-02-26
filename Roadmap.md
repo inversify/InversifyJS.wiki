@@ -44,18 +44,19 @@ src/
     ├── key_value_pair.ts
     └── lookup.ts
 ```
-- **Initial implementation of the activation process**. Before we can inject we need to add some metadata, this metadata is created during the activation process and includes classes like [`Metadata`](https://github.com/remojansen/InversifyJS/blob/master/src/activation/metadata.ts) and [`Target`](target.ts).
-- **Initial implementation of the planning process**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
-- **Initial implementation of the resolution process**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
+- **[Initial implementation of the activation process #80](https://github.com/inversify/InversifyJS/issues/80)**. Before we can inject we need to add some metadata, this metadata is created during the activation process and includes classes like [`Metadata`](https://github.com/remojansen/InversifyJS/blob/master/src/activation/metadata.ts) and [`Target`](target.ts).
+- **[Initial implementation of the planning process #81](https://github.com/inversify/InversifyJS/issues/81)**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
+- **[Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
 ## 2.0.0-alpha.1
 - **Fluent binding interface**. `kernel.bind<X>("X").to().inTransientScope()`
-- **Meaningful error for cyclic dependencies** `Type X has a cyclic dependency on type Y`
-- **Parent kernel support** `new Kernel(parentKernel)`
+- **[Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
+- **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Type X has a cyclic dependency on type Y`
+- **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
 
 ## 2.0.0-alpha.2
-- **Value injection**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
-- **Factory injection**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
+- **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
+- **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
 ## 2.0.0-alpha.3
@@ -141,9 +142,10 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
 ```
 when(request => { return request.parentRequests.target.name.equal("katana") })
 ```
-## 2.0
-We will spend a few weeks
+## 2.0-beta.1
+We will spend a few weeks to make `2.0-beta.1` production-ready.
 
+## Notes
 My plan is to implement 2.0.0-alpha.0 and then I will start creating milestones and issues so anyone can send a PR.
 
 I think is really important that we spend the time necessary to create a good architecture and put in place automated processes that will help us to ensure that people can trust the library.
