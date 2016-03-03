@@ -53,7 +53,7 @@ src/
 - **[Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
 - **[Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Cannot resolve 'BarInterface': it is likely that you forgot to register this type.`
 - **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
-
+- **[Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 ## [2.0.0-alpha.2 - :calendar: COMING SOON :calendar: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
 - **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
