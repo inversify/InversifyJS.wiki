@@ -68,7 +68,7 @@ src/
 kernel.bind(new Binding<IWeapon>("IWeapon").to(Katana));
 kernel.bind(new Binding<IWeapon>("IWeapon").to(Shuriken));
 ```
-- **Tagged bindings & @tagged**
+- **[Tagged bindings & @tagged #93](https://github.com/inversify/InversifyJS/issues/93)**
 ```
 @inject("IWeapon","IWeapon")
 class Warrior {
@@ -84,8 +84,9 @@ class Warrior {
 
 kernel.bind<IWeapon>("IWeapon").to(Katana).tagged("canThrow", false);
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).tagged("canThrow", true);
-
-// We should also be able to do:
+```
+We should also be able to do:
+```
 var canThrow = Tagged.bind(null, ["canThrow", false]);
 
 @inject("IWeapon","IWeapon")
@@ -100,7 +101,7 @@ class Warrior {
     }
 }
 ```
-- **Named bindings & @named**
+- **[Named bindings & @named #92](https://github.com/inversify/InversifyJS/issues/92)**
 ```
 @inject("IWeapon","IWeapon")
 class Soldier {
@@ -122,7 +123,7 @@ class Soldier {
 kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
 ```
-- **Multi Injection** 
+- **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
 ```
 kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
