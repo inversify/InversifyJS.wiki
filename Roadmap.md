@@ -50,8 +50,14 @@ src/
 
 ## [2.0.0-alpha.1 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.1)
 - **[ :white_check_mark: Fluent binding interface #88](https://github.com/inversify/InversifyJS/issues/88)**. `kernel.bind<X>("X").to().inTransientScope()`
-- **[ :white_check_mark: Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** `Type X has a cyclic dependency on type Y`
-- **[ :white_check_mark: Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** `Cannot resolve 'BarInterface': it is likely that you forgot to register this type.`
+- **[ :white_check_mark: Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** 
+```
+Type X has a cyclic dependency on type Y
+```
+- **[ :white_check_mark: Meaningful error for unregistered dependencies #76](https://github.com/inversify/InversifyJS/issues/76)** 
+```
+Cannot resolve 'BarInterface': it is likely that you forgot to register this type.
+```
 - **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
 - **[ :white_check_mark: Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 
