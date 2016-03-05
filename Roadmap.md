@@ -62,6 +62,7 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[ :white_check_mark: Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 
 ## [2.0.0-alpha.2 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
+- **[Constructor injection](https://github.com/inversify/InversifyJS/issues/95)** Injects a constructor (don't need to create an instance). It will be something like `bind<X>("X").toConstructor(someConstructor)`.
 - **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
