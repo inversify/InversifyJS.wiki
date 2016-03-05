@@ -48,7 +48,7 @@ src/
 - **[ :white_check_mark: Initial implementation of the planning process #81](https://github.com/inversify/InversifyJS/issues/81)**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **[ :white_check_mark: Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
 
-## [2.0.0-alpha.1 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.1)
+## [2.0.0-alpha.1 - :tada: RELEASED :tada: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.1)
 - **[ :white_check_mark: Fluent binding interface #88](https://github.com/inversify/InversifyJS/issues/88)**. `kernel.bind<X>("X").to().inTransientScope()`
 - **[ :white_check_mark: Meaningful error for cyclic dependencies #28](https://github.com/inversify/InversifyJS/issues/28)** 
 ```
@@ -58,10 +58,10 @@ Type X has a cyclic dependency on type Y
 ```
 Cannot resolve 'BarInterface': it is likely that you forgot to register this type.
 ```
-- **[Kernel modules support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(modules)`
+- **[ :white_check_mark: Kernel modules support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(modules)`
 - **[ :white_check_mark: Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 
-## [2.0.0-alpha.2 - :calendar: COMING SOON :calendar: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
+## [2.0.0-alpha.2 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
 - **[Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
