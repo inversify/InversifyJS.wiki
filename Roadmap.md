@@ -58,7 +58,7 @@ Type X has a cyclic dependency on type Y
 ```
 Cannot resolve 'BarInterface': it is likely that you forgot to register this type.
 ```
-- **[Parent kernel support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(parentKernel)`
+- **[Kernel modules support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(modules)`
 - **[ :white_check_mark: Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 
 ## [2.0.0-alpha.2 - :calendar: COMING SOON :calendar: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
