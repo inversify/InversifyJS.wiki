@@ -19,13 +19,13 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[ :white_check_mark: Kernel modules support #79](https://github.com/inversify/InversifyJS/issues/79)** `new Kernel(modules)`
 - **[ :white_check_mark: Refactor to use default exports #90](https://github.com/inversify/InversifyJS/issues/90)** `export default Kernel;`
 
-## [2.0.0-alpha.2 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
+## [2.0.0-alpha.2 - :tada: RELEASED :tada: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.2)
 - **[ :white_check_mark: Constructor injection #95](https://github.com/inversify/InversifyJS/issues/95)** Injects a constructor (don't need to create an instance). It will be something like `bind<X>("X").toConstructor(someConstructor)`.
 - **[ :white_check_mark: Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[ :white_check_mark: Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **[ :white_check_mark: Provider injection #96](https://github.com/inversify/InversifyJS/issues/96)**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
-## 2.0.0-alpha.3 - :calendar: COMING SOON :calendar: 
+## [2.0.0-alpha.3 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.3)
 - **[Improve APIs #91](https://github.com/inversify/InversifyJS/issues/98)**
 - **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
 Allow multiple bindings with the same identifier
