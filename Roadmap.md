@@ -26,6 +26,7 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[ :white_check_mark: Provider injection #96](https://github.com/inversify/InversifyJS/issues/96)**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
 ## 2.0.0-alpha.3 - :calendar: COMING SOON :calendar: 
+- **[Improve APIs #91](https://github.com/inversify/InversifyJS/issues/98)**
 - **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
 Allow multiple bindings with the same identifier
 ```
