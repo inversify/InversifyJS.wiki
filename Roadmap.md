@@ -67,7 +67,7 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
 - **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
-- **Provider injection**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
+- **[Provider injection #96](https://github.com/inversify/InversifyJS/issues/96)**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
 
 ## 2.0.0-alpha.3 - :calendar: COMING SOON :calendar: 
 - **Allow multiple bindings with the same identifier**
