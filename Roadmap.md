@@ -24,8 +24,6 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[ :white_check_mark: Value injection #70](https://github.com/inversify/InversifyJS/issues/70)**. Injects an instance that don't need to be resolved. It will be something like `bind<X>("X").toValue(someInstance)`.
 - **[ :white_check_mark: Factory injection #78](https://github.com/inversify/InversifyJS/issues/78)**. Injects a function that provides an instance in a synchronous way. It will be something like `bind<X>("X").toFactory(someFactory)`.
 - **[ :white_check_mark: Provider injection #96](https://github.com/inversify/InversifyJS/issues/96)**. Injects an asynchronous factory. It will be something like `bind<X>("X").toProvider(someFactoryAsync)`.
-- **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
-- **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
 ## 2.0.0-alpha.3 - :calendar: COMING SOON :calendar: 
 - **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
@@ -104,7 +102,11 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 ## 2.0-beta.1 - :calendar: COMING SOON :calendar: 
 We will spend a few weeks to make `2.0-beta.1` production-ready.
 
-## 3.0?
+## Not Yet Scheduled
+- **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
+- **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
+
+## Long term plans
 After releasing 2.0 we will collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)).
 
 Meanwhile we will work on:
