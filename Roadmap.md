@@ -1,7 +1,7 @@
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
 ## [2.0.0-alpha.0 - :tada: RELEASED :tada: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.0)
-- **Change folder structure to allow the project to grow with ease**. At the moment al source files are in one folder but it will soon change to some subfolders.
+- **Change folder structure to allow the project to grow with ease**. At the moment all source files are in one folder but it will soon change to some subfolders.
 - **[ :white_check_mark: Initial implementation of the activation process #80](https://github.com/inversify/InversifyJS/issues/80)**. Before we can inject we need to add some metadata, this metadata is created during the activation process and includes classes like [`Metadata`](https://github.com/remojansen/InversifyJS/blob/master/src/activation/metadata.ts) and [`Target`](target.ts).
 - **[ :white_check_mark: Initial implementation of the planning process #81](https://github.com/inversify/InversifyJS/issues/81)**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **[ :white_check_mark: Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
@@ -28,10 +28,13 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 - **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
 ## 2.0.0-alpha.3 - :calendar: COMING SOON :calendar: 
-- **Allow multiple bindings with the same identifier**
+- **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
+Allow multiple bindings with the same identifier
 ```
-kernel.bind(new Binding<IWeapon>("IWeapon").to(Katana));
-kernel.bind(new Binding<IWeapon>("IWeapon").to(Shuriken));
+kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
+kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
+
+@inject("IWeapon[]")
 ```
 - **[constraint support: whenTagged() #93](https://github.com/inversify/InversifyJS/issues/93)**
 ```
@@ -85,15 +88,8 @@ class Soldier {
 
 }
 
-kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
-kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
-```
-- **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
-```
-kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
-kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
-
-@inject("IWeapon[]")
+kernel.bind<IWeapon>("IWeapon").to(Katana).whenNamed("main");
+kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 ```
 - **constraint support: when() AKA contextual bindings**
 ```
