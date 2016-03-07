@@ -90,15 +90,13 @@ class Soldier {
 kernel.bind<IWeapon>("IWeapon").to(Katana).whenNamed("main");
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 ```
-- **constraint support: when() AKA contextual bindings**
+- **[constraint support: when() #100](https://github.com/inversify/InversifyJS/issues/100)** AKA contextual bindings
 ```
 .when(request => { return request.target.name.equal("katana") })
 .whenInjectedInto(SomeClass)
 .when(request => { return request.parentRequests.target.name.equal("katana") })
 ```
-- **@ParamNames**
-- **@Provides**
-- **@Type**
+- **[@ParamNames #99](https://github.com/inversify/InversifyJS/issues/99)**
 
 ## 2.0-beta.1 - :calendar: COMING SOON :calendar: 
 We will spend a few weeks to make `2.0-beta.1` production-ready.
