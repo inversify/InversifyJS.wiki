@@ -117,7 +117,7 @@ kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katan
 ```
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context) => {
     return () => {
-        return kernel.get<IKatana>("IKatana");
+        return context.kernel.get<IKatana>("IKatana");
     };
 });
 ```
@@ -126,7 +126,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
 kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
     return () => {
         return new Promise<IKatana>((resolve) => {
-            let katana = kernel.get<IKatana>("IKatana");
+            let katana = context.kernel.get<IKatana>("IKatana");
             resolve(katana);
         });
     };
