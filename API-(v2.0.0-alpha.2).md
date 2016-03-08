@@ -139,11 +139,6 @@ kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((conte
 ```
 var inversify = require("inversify");
 
-var Kernel = inversify.Kernel;
-var Binding = inversify.TypeBinding;
-var Scope = inversify.TypeBindingScopeEnum;
-var Inject = inversify.Inject;
-
 var Katana = (function () {
     function Katana() {
         this.power = 5;
@@ -178,19 +173,19 @@ var Ninja = (function () {
             console.log("Hit by Shuriken!");
         return true;
     };
-    return Inject("IKatana", "IShuriken")(Ninja);
+    return inversify.inject("IKatana", "IShuriken")(Ninja);
 })();
 ```
 #### Step 2: Create and configure a Kernel
 ```
-var kernel = new Kernel();
+var inversify = require("inversify");
 
-kernel.bind(new Binding("IKatana", Katana, Scope.Transient));
-kernel.bind(new Binding("IShuriken", Shuriken, Scope.Singleton));
-kernel.bind(new Binding("INinja", Ninja));
+var kernel = new inversify.Kernel();
+kernel.bind("INinja").to(Ninja);
+kernel.bind("IKatana").to(Katana);
+kernel.bind("IShuriken").to(Shuriken);
 ```
 #### Step 3: Resolve dependencies
 ```
-var ninja = kernel.resolve("INinja");
-ninja.fight(); // The ninja has a Katana and a Shuriken! 
+var ninja = kernel.get("INinja");
 ```
