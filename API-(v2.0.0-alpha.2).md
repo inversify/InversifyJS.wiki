@@ -71,15 +71,8 @@ var ninja = kernel.get<INinja>("INinja");
 expect(ninja.fight()).eql("cut!"); // true
 expect(ninja.sneak()).eql("hit!"); // true
 ```
-
-If you run the example in console you will the following in console:
-
-```
-"Hit by Katana!"
-"Hit by Shuriken!"
-```
-
 This means that the `IKatana` and `IShuriken` were successfully resolved and injected into `Ninja`.
+
 ## Controlling the scope of the dependencies
 ```
 kernel.bind<IShuriken>("IShuriken").to(Shuriken).inTransientScope(); // Default
@@ -90,10 +83,12 @@ kernel.bind<IShuriken>("IShuriken").to(Shuriken).inSingletonScope();
 ```
 kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 ```
+
 ## Injecting a class constructor `Newable<IKatana>`
 ```
 kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
 ```
+
 ## Injecting a Factory `IFactory<IKatana>`
 ```
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context) => {
@@ -102,6 +97,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
     };
 });
 ```
+
 ## Injecting a Provider (async Factory) `IProvider<IKatana>`
 ```
 kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
