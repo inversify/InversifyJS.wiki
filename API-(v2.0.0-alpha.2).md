@@ -73,6 +73,17 @@ expect(ninja.sneak()).eql("hit!"); // true
 ```
 This means that the `IKatana` and `IShuriken` were successfully resolved and injected into `Ninja`.
 
+## Declaring kernel modules
+```
+let someModule: IKernelModule = (kernel: IKernel) => {
+    kernel.bind<INinja>("INinja").to(Ninja);
+    kernel.bind<IKatana>("IKatana").to(Katana);
+    kernel.bind<IShuriken>("IShuriken").to(Shuriken);
+};
+
+let kernel = new Kernel({ modules: [ someModule ] });
+```
+
 ## Controlling the scope of the dependencies
 ```
 kernel.bind<IShuriken>("IShuriken").to(Shuriken).inTransientScope(); // Default
