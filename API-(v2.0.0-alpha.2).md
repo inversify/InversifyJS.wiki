@@ -177,12 +177,12 @@ ninja.katanaProvider()
 
 ## Multi-injection
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
 
 ## Tagged bindings
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
 
 ## Named bindings
@@ -192,15 +192,15 @@ Coming soon
 
 ## Contextual bindings
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
 
 ## @paramNames
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
 
 ## Injecting a proxy
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
