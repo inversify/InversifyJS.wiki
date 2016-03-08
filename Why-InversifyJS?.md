@@ -1,4 +1,4 @@
-I can think about three main good reasons:
+There are many good reasons to use InversifyJS but we would like to highlight 3:
 
 ### 1. Real decoupling:
 
