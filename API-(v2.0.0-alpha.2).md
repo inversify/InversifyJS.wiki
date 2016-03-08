@@ -99,6 +99,23 @@ kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 ```
 kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
 ```
+```
+@inject("IKatana", "IShuriken")
+class Ninja implements INinja {
+
+    private _katana: IKatana;
+    private _shuriken: IShuriken;
+
+    public constructor(Katana: INewable<IKatana>, shuriken: IShuriken) {
+        this._katana = new Katana();
+        this._shuriken = shuriken;
+    }
+
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
+}
+```
 
 ## Injecting a Factory
 ```
@@ -107,6 +124,23 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
         return context.kernel.get<IKatana>("IKatana");
     };
 });
+```
+```
+@inject("IKatana", "IShuriken")
+class Ninja implements INinja {
+
+    private _katana: IKatana;
+    private _shuriken: IShuriken;
+
+    public constructor(katanaFactory: IFactory<IKatana>, shuriken: IShuriken) {
+        this._katana = katanaFactory();
+        this._shuriken = shuriken;
+    }
+
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
+}
 ```
 
 ## Injecting a Provider (async Factory)
@@ -119,6 +153,31 @@ kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((conte
         });
     };
 });
+```
+```
+@inject("IKatana", "IShuriken")
+class Ninja implements INinja {
+
+    public katana: IKatana;
+    public shuriken: IShuriken;
+    public katanaProvider: IProvider<IKatana>;
+
+    public constructor(katanaProvider: IProvider<IKatana>, shuriken: IShuriken) {
+        this.katanaProvider = katanaProvider;
+        this.katana= null;
+        this.shuriken = shuriken;
+    }
+
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
+}
+
+var ninja = kernel.get<INinja>("INinja");
+
+ninja.katanaProvider()
+     .then((katana) => { ninja.katana = katana; })
+     .catch((e) => { console.log(e); });
 ```
 
 ## Multi-injection
