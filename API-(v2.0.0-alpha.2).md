@@ -95,12 +95,12 @@ kernel.bind<IShuriken>("IShuriken").to(Shuriken).inSingletonScope();
 kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 ```
 
-## Injecting a class constructor `Newable<IKatana>`
+## Injecting a class constructor
 ```
 kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
 ```
 
-## Injecting a Factory `IFactory<IKatana>`
+## Injecting a Factory
 ```
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context) => {
     return () => {
@@ -109,7 +109,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
 });
 ```
 
-## Injecting a Provider (async Factory) `IProvider<IKatana>`
+## Injecting a Provider (async Factory)
 ```
 kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
     return () => {
@@ -141,7 +141,7 @@ Coming soon
 Coming soon
 ```
 
-## `@paramNames`
+## @paramNames
 ```
 Coming soon
 ```
