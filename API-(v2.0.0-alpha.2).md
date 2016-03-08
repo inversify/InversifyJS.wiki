@@ -120,3 +120,23 @@ kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((conte
     };
 });
 ```
+
+## Multi-injection
+```
+Coming soon
+```
+
+## Tagged bindings
+```
+Coming soon
+```
+
+## Named bindings
+```
+Coming soon
+```
+
+## Contextual bindings
+```
+Coming soon
+```
