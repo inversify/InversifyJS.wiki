@@ -8,18 +8,17 @@ This means that a class should depend on interfaces (abstractions) not classes (
 
 #### Step 1: Declare your interfaces
 ```
+interface INinja {
+    fight(): string;
+    sneak(): string;
+}
+
 interface IKatana {
-    power : number;
-    hit() : boolean;
+    hit(): string;
 }
 
 interface IShuriken {
-    power : number;
-    throw() : boolean;
-}
-
-interface INinja {
-  fight : (enemyDistance : number, enemySkillLevel : number) => boolean;
+    throw();
 }
 ```
 
@@ -28,49 +27,31 @@ interface INinja {
 import { inject } from "inversify";
 
 class Katana implements IKatana {
-	
-    public power : number;
-	
-	public constructor() {
-		this.power = 5;
-	}
-	
-    public hit() : boolean {
-       // some logic...
-       return true;
+    public hit() {
+        return "cut!";
     }
 }
 
-class Shuriken implements IShuriken  {
-	
-    public power : number;
-
-    public constructor() {
-		this.power = 1;
-	}
-
-    public throw() : boolean {
-       // some logic...
-       return true;
+class Shuriken implements IShuriken {
+    public throw() {
+        return "hit!";
     }
 }
 
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
 
-    private _katana : IKatana;
-    private _shuriken : IShuriken;
+    private _katana: IKatana;
+    private _shuriken: IShuriken;
 
-    public constructor(katana : IKatana, shuriken : IShuriken) {
+    public constructor(katana: IKatana, shuriken: IShuriken) {
         this._katana = katana;
         this._shuriken = shuriken;
     }
 
-    public fight () {
-       if(this._katana.hit()) console.log("Hit by Katana!");
-       if(this._shuriken.throw()) console.log("Hit by Shuriken!");
-       return true;
-    }
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
 }
 ```
 #### Step 3: Create and configure a Kernel
@@ -87,8 +68,8 @@ kernel.bind<IShuriken>("IShuriken").to(Shuriken);
 #### Step 4: Resolve dependencies
 ```
 var ninja = kernel.get<INinja>("INinja");
-
-ninja.fight();
+expect(ninja.fight()).eql("cut!"); // true
+expect(ninja.sneak()).eql("hit!"); // true
 ```
 
 If you run the example in console you will the following in console:
