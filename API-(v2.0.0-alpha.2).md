@@ -189,7 +189,7 @@ Coming in 2.0.0 alpha.3
 
 ## Named bindings
 ```
-Coming soon
+Coming in 2.0.0 alpha.3
 ```
 
 ## Contextual bindings
