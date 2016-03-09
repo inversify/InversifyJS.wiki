@@ -177,6 +177,11 @@ ninja.katanaProvider()
      .catch((e) => { console.log(e); });
 ```
 
+## Injecting a proxy
+```
+Coming in 2.0.0 alpha.3
+```
+
 ## Multi-injection
 ```
 Coming in 2.0.0 alpha.3
@@ -198,11 +203,6 @@ Coming in 2.0.0 alpha.3
 ```
 
 ## @paramNames
-```
-Coming in 2.0.0 alpha.3
-```
-
-## Injecting a proxy
 ```
 Coming in 2.0.0 alpha.3
 ```
