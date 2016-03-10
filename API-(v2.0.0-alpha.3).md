@@ -63,12 +63,15 @@ kernel.bind<IShuriken>("IShuriken").to(Shuriken);
 ```
 
 #### Step 4: Resolve dependencies
+You can use the method `get<T>` from the `Kernel` classs to resolve a dependency. Remember that you should do this only in your [composition root](http://blog.ploeh.dk/2011/07/28/CompositionRoot/) to avoid the [service locator anti-pattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorisanAnti-Pattern/).
+
 ```
 var ninja = kernel.get<INinja>("INinja");
 expect(ninja.fight()).eql("cut!"); // true
 expect(ninja.sneak()).eql("hit!"); // true
 ```
-This means that the `IKatana` and `IShuriken` were successfully resolved and injected into `Ninja`.
+
+As we can see the `IKatana` and `IShuriken` were successfully resolved and injected into `Ninja`.
 
 ## Declaring kernel modules
 ```
