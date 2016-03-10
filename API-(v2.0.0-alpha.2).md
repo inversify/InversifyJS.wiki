@@ -269,7 +269,6 @@ interface INinja {
 }
 
 @inject("IWeapon[]")
-@paramNames("weapons")
 class Ninja implements INinja {
     public katana: IWeapon;
     public shuriken: IWeapon;
