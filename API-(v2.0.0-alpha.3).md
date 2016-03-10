@@ -1,6 +1,6 @@
-## Basic injection
-
 > Please note: This version is a pre-release and is not ready for production use. Some of these APIs are not final and are subject to change.
+
+## Basic injection
 
 #### Step 1: Declare your interfaces
 ```
@@ -83,6 +83,7 @@ expect(ninja.sneak()).eql("hit!"); // true
 As we can see the `IKatana` and `IShuriken` were successfully resolved and injected into `Ninja`.
 
 ## Declaring kernel modules
+Kernel modules can help you to manage the complexity of your bindings in very large applications.
 ```
 let someModule: IKernelModule = (kernel: IKernel) => {
     kernel.bind<INinja>("INinja").to(Ninja);
@@ -94,17 +95,20 @@ let kernel = new Kernel({ modules: [ someModule ] });
 ```
 
 ## Controlling the scope of the dependencies
+InversifyJS uses transient scope by default but you can also use singleton scope:
 ```
 kernel.bind<IShuriken>("IShuriken").to(Shuriken).inTransientScope(); // Default
 kernel.bind<IShuriken>("IShuriken").to(Shuriken).inSingletonScope();
 ```
 
 ## Injecting a value
+Binds an abstraction to a constant value.
 ```
 kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 ```
 
 ## Injecting a class constructor
+Binds an abstraction to a class constructor.
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -128,6 +132,7 @@ kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katan
 ```
 
 ## Injecting a Factory
+Binds an abstraction to a user defined Factory.
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -155,6 +160,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
 ```
 
 ## Auto factory
+Binds an abstraction to a auto-generated Factory.
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -177,7 +183,8 @@ class Ninja implements INinja {
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toAutoFactory<IKatana>();
 ```
 
-## Injecting a Provider (async Factory)
+## Injecting a Provider (asynchronous Factory)
+Binds an abstraction to a Provider. A provider is an asynchronous factory, this is useful when dealing with asynchronous  I/O operations.
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -216,7 +223,7 @@ kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((conte
 ```
 
 ## Injecting a proxy
-
+It is possible to create a [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) of a dependency just before it is injected. This is useful to keep our dependencies agnostic of the implementation of crosscutting concerns like caching or logging.
 ```
 interface IKatana {
     use: () => void;
