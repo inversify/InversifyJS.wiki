@@ -27,7 +27,7 @@ Cannot resolve 'BarInterface': it is likely that you forgot to register this typ
 
 ## [2.0.0-alpha.3 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.3)
 - **[ :white_check_mark: Improve APIs #98](https://github.com/inversify/InversifyJS/issues/98)**
-- **[Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
+- **[ :white_check_mark: Multi Injection #91](https://github.com/inversify/InversifyJS/issues/91)** 
 Allow multiple bindings with the same identifier
 ```
 kernel.bind<IWeapon>("IWeapon").to(Katana).named("main");
@@ -35,7 +35,7 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).named("secondary");
 
 @inject("IWeapon[]")
 ```
-- **[constraint support: whenTagged() #93](https://github.com/inversify/InversifyJS/issues/93)**
+- **[ :white_check_mark: constraint support: whenTagged() #93](https://github.com/inversify/InversifyJS/issues/93)**
 ```
 @inject("IWeapon","IWeapon")
 class Warrior {
@@ -68,7 +68,7 @@ class Warrior {
     }
 }
 ```
-- **[constraint support: whenNamed() #92](https://github.com/inversify/InversifyJS/issues/92)**
+- **[ :white_check_mark: constraint support: whenNamed() #92](https://github.com/inversify/InversifyJS/issues/92)**
 ```
 @inject("IWeapon","IWeapon")
 class Soldier {
@@ -90,7 +90,7 @@ class Soldier {
 kernel.bind<IWeapon>("IWeapon").to(Katana).whenNamed("main");
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 ```
-- **[constraint support: when() #100](https://github.com/inversify/InversifyJS/issues/100)** AKA contextual bindings
+- **[ :white_check_mark: constraint support: when() #100](https://github.com/inversify/InversifyJS/issues/100)** AKA contextual bindings
 ```
 .when(request => { return request.target.name.equal("katana") })
 .whenInjectedInto(SomeClass)
