@@ -97,13 +97,11 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 .when(request => { return request.parentRequests.target.name.equal("katana") })
 ```
 - **[ :white_check_mark: @ParamNames #99](https://github.com/inversify/InversifyJS/issues/99)**
+- **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
+- **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
 ## 2.0-beta.1 - :calendar: COMING SOON :calendar: 
 We will spend a few weeks to make `2.0-beta.1` production-ready.
-
-## Not Yet Scheduled
-- **[Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
-- **[Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
 ## Long term plans
 After releasing 2.0 we will collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)).
