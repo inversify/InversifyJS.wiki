@@ -1,4 +1,4 @@
-## Basic injection (TypeScript)
+## Basic injection
 
 > Please note: This version is a pre-release and is not ready for production use. Some of these APIs are not final and are subject to change.
 
