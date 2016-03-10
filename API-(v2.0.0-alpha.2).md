@@ -287,17 +287,107 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken);
 
 ## Tagged bindings
 ```
-Coming in 2.0.0 alpha.3
+interface IWeapon {}
+class Katana implements IWeapon { }
+class Shuriken implements IWeapon {}
+
+interface INinja {
+    katana: IWeapon;
+    shuriken: IWeapon;
+}
+
+@inject("IWeapon", "IWeapon")
+class Ninja implements INinja {
+    public katana: IWeapon;
+    public shuriken: IWeapon;
+    public constructor(
+        @tagged("canThrow", false) katana: IWeapon,
+        @tagged("canThrow", true) shuriken: IWeapon
+    ) {
+        this.katana = katana;
+        this.shuriken = shuriken;
+    }
+}
+```
+
+```
+kernel.bind<INinja>(ninjaId).to(Ninja);
+
+kernel.bind<IWeapon>("IWeapon").to(Katana).when((request: IRequest) => {
+    return request.target.name.equals("katana");
+});
+
+kernel.bind<IWeapon>("IWeapon").to(Shuriken).when((request: IRequest) => {
+    return request.target.name.equals("shuriken");
+});
 ```
 
 ## Named bindings
 ```
-Coming in 2.0.0 alpha.3
+interface IWeapon {}
+class Katana implements IWeapon { }
+class Shuriken implements IWeapon {}
+
+interface INinja {
+    katana: IWeapon;
+    shuriken: IWeapon;
+}
+
+@inject("IWeapon", "IWeapon")
+class Ninja implements INinja {
+    public katana: IWeapon;
+    public shuriken: IWeapon;
+    public constructor(
+        @named("strong")katana: IWeapon,
+        @named("weak") shuriken: IWeapon
+    ) {
+        this.katana = katana;
+        this.shuriken = shuriken;
+    }
+}
+```
+
+```
+kernel.bind<INinja>("INinja").to(Ninja);
+kernel.bind<IWeapon>("IWeapon").to(Katana).whenTargetNamed("strong");
+kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenTargetNamed("weak");
 ```
 
 ## Contextual bindings
 ```
-Coming in 2.0.0 alpha.3
+interface IWeapon {}
+class Katana implements IWeapon { }
+class Shuriken implements IWeapon {}
+
+interface INinja {
+    katana: IWeapon;
+    shuriken: IWeapon;
+}
+
+@inject("IWeapon", "IWeapon")
+class Ninja implements INinja {
+    public katana: IWeapon;
+    public shuriken: IWeapon;
+    public constructor(
+        katana: IWeapon,
+        shuriken: IWeapon
+    ) {
+        this.katana = katana;
+        this.shuriken = shuriken;
+    }
+}
+```
+
+```
+kernel.bind<INinja>(ninjaId).to(Ninja);
+
+kernel.bind<IWeapon>(weaponId).to(Katana).when((request: IRequest) => {
+    return request.target.name.equals("katana");
+});
+
+kernel.bind<IWeapon>(weaponId).to(Shuriken).when((request: IRequest) => {
+    return request.target.name.equals("shuriken");
+});
 ```
 
 ## @paramNames
