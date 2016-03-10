@@ -140,6 +140,28 @@ class Ninja implements INinja {
 }
 ```
 
+## Auto factory
+```
+kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toAutoFactory<IKatana>();
+```
+
+```
+@inject("IKatana", "IShuriken")
+class Ninja implements INinja {
+
+    private _katana: IKatana;
+    private _shuriken: IShuriken;
+
+    public constructor(katanaFactory: IFactory<IKatana>, shuriken: IShuriken) {
+        this._katana = katanaFactory();
+        this._shuriken = shuriken;
+    }
+
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
+}
+
 ## Injecting a Provider (async Factory)
 ```
 kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
@@ -151,6 +173,7 @@ kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((conte
     };
 });
 ```
+
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
