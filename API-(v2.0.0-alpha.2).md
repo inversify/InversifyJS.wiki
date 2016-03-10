@@ -252,7 +252,38 @@ ninja.katana.use();
 ```
 ## Multi-injection
 ```
-Coming in 2.0.0 alpha.3
+interface IWeapon {
+    name: string;
+}
+
+class Katana implements IWeapon {
+    public name = "Katana";
+}
+class Shuriken implements IWeapon {
+    public name = "Shuriken";
+}
+
+interface INinja {
+    katana: IWeapon;
+    shuriken: IWeapon;
+}
+
+@inject("IWeapon[]")
+@paramNames("weapons")
+class Ninja implements INinja {
+    public katana: IWeapon;
+    public shuriken: IWeapon;
+    public constructor(weapons: IWeapon[]) {
+        this.katana = weapons[0];
+        this.shuriken = weapons[1];
+    }
+}
+```
+
+```
+kernel.bind<INinja>("INinja").to(Ninja);
+kernel.bind<IWeapon>("IWeapon").to(Katana);
+kernel.bind<IWeapon>("IWeapon").to(Shuriken);
 ```
 
 ## Tagged bindings
