@@ -355,7 +355,7 @@ kernel.bind<IWeapon>("IWeapon").to(Katana).whenTargetNamed("strong");
 kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenTargetNamed("weak");
 ```
 
-## Contextual bindings
+## Contextual bindings & @paramNames
 ```
 interface IWeapon {}
 class Katana implements IWeapon { }
@@ -367,6 +367,7 @@ interface INinja {
 }
 
 @inject("IWeapon", "IWeapon")
+@paramNames("katana","shuriken")
 class Ninja implements INinja {
     public katana: IWeapon;
     public shuriken: IWeapon;
@@ -379,20 +380,14 @@ class Ninja implements INinja {
     }
 }
 ```
-
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
 
-kernel.bind<IWeapon>(weaponId).to(Katana).when((request: IRequest) => {
+kernel.bind<IWeapon>("IWeapon").to(Katana).when((request: IRequest) => {
     return request.target.name.equals("katana");
 });
 
-kernel.bind<IWeapon>(weaponId).to(Shuriken).when((request: IRequest) => {
+kernel.bind<IWeapon>("IWeapon").to(Shuriken).when((request: IRequest) => {
     return request.target.name.equals("shuriken");
 });
-```
-
-## @paramNames
-```
-Coming in 2.0.0 alpha.3
 ```
