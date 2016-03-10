@@ -271,6 +271,7 @@ ninja.katana.use();
 > Used Katana!
 > Finished: 460496.585
 ```
+
 ## Multi-injection
 We can use multi-injection When two or more concretions have been bound to the an abstraction. Notice how an array of `IWeapon` is injected into the `Ninja` class via its constructor:
 ```
@@ -300,7 +301,9 @@ class Ninja implements INinja {
     }
 }
 ```
+
 We are binding `Katana` and `Shuriken` to `IWeapon`:
+
 ```
 kernel.bind<INinja>("INinja").to(Ninja);
 kernel.bind<IWeapon>("IWeapon").to(Katana);
@@ -332,7 +335,9 @@ class Ninja implements INinja {
     }
 }
 ```
+
 We are binding `Katana` and `Shuriken` to `IWeapon` but a `whenTargetTagged` constraint is added to avoid `AMBIGUOUS_MATCH` errors:
+
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
 kernel.bind<IWeapon>(weaponId).to(Katana).whenTargetTagged("canThrow", false);
@@ -340,6 +345,9 @@ kernel.bind<IWeapon>(weaponId).to(Shuriken).whenTargetTagged("canThrow", true);
 ```
 
 ## Create your own tag decorators
+
+Creating your own decorators is really simple:
+
 ```
 let throwable = tagged("canThrow", true);
 let notThrowable = tagged("canThrow", false);
