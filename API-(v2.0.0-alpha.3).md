@@ -253,6 +253,7 @@ ninja.katana.use();
 > Finished: 460496.585
 ```
 ## Multi-injection
+We can use multi-injection When two or more concretions have been bound to the an abstraction. Notice how an array of `IWeapon` is injected into the `Ninja` class via its constructor:
 ```
 interface IWeapon {
     name: string;
@@ -280,7 +281,7 @@ class Ninja implements INinja {
     }
 }
 ```
-
+We are binding `Katana` and `Shuriken` to `IWeapon`:
 ```
 kernel.bind<INinja>("INinja").to(Ninja);
 kernel.bind<IWeapon>("IWeapon").to(Katana);
