@@ -104,7 +104,7 @@ kernel.bind<IShuriken>("IShuriken").to(Shuriken).inSingletonScope();
 ## Injecting a value
 Binds an abstraction to a constant value.
 ```
-kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
+kernel.bind<IKatana>("IKatana").toValue(new Katana());
 ```
 
 ## Injecting a class constructor
