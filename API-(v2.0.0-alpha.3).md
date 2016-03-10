@@ -52,21 +52,30 @@ class Ninja implements INinja {
 ```
 
 #### Step 3: Create and configure a Kernel
+We recommend to do this in a file named `inversify.config.ts`. This is the only place in which there is some coupling. In the rest of your application your classes should be free of references to other classes.
 ```
 import { Kernel } from "inversify";
 
-var kernel = new Kernel();
+import { Ninja} from "./entities/ninja";
+import { Katana} from "./entities/katana";
+import { Shuriken} from "./entities/shuriken";
 
+var kernel = new Kernel();
 kernel.bind<INinja>("INinja").to(Ninja);
 kernel.bind<IKatana>("IKatana").to(Katana);
 kernel.bind<IShuriken>("IShuriken").to(Shuriken);
+
+export default kernel;
 ```
 
 #### Step 4: Resolve dependencies
 You can use the method `get<T>` from the `Kernel` classs to resolve a dependency. Remember that you should do this only in your [composition root](http://blog.ploeh.dk/2011/07/28/CompositionRoot/) to avoid the [service locator anti-pattern](http://blog.ploeh.dk/2010/02/03/ServiceLocatorisanAnti-Pattern/).
 
 ```
+import kernel = from "./inversify.config";
+
 var ninja = kernel.get<INinja>("INinja");
+
 expect(ninja.fight()).eql("cut!"); // true
 expect(ninja.sneak()).eql("hit!"); // true
 ```
