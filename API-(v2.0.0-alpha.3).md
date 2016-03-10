@@ -1,6 +1,6 @@
 ## Basic injection (TypeScript)
 
-> Please note: The version 2.0.0 alpha.2 is a pre-release and is not ready for production use. Some of these APIs are not final and are subject to change.
+> Please note: This version is a pre-release and is not ready for production use. Some of these APIs are not final and are subject to change.
 
 #### Step 1: Declare your interfaces
 ```
