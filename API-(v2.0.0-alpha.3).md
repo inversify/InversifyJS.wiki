@@ -289,6 +289,7 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken);
 ```
 
 ## Tagged bindings
+We can use tagged bindings to fix `AMBIGUOUS_MATCH` errors when two or more concretions have been bound to the an abstraction. Notice how the  constructor arguments of the `Ninja` class have been annotated using the `@tagged` decorator:
 ```
 interface IWeapon {}
 class Katana implements IWeapon { }
@@ -312,17 +313,11 @@ class Ninja implements INinja {
     }
 }
 ```
-
+We are binding `Katana` and `Shuriken` to `IWeapon` but a a tagged constraint is added to avoid `AMBIGUOUS_MATCH` errors:
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
-
-kernel.bind<IWeapon>("IWeapon").to(Katana).when((request: IRequest) => {
-    return request.target.name.equals("katana");
-});
-
-kernel.bind<IWeapon>("IWeapon").to(Shuriken).when((request: IRequest) => {
-    return request.target.name.equals("shuriken");
-});
+kernel.bind<IWeapon>(weaponId).to(Katana).whenTargetTagged("canThrow", false);
+kernel.bind<IWeapon>(weaponId).to(Shuriken).whenTargetTagged("canThrow", true);
 ```
 
 ## Named bindings
