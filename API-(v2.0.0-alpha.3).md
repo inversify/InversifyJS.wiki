@@ -356,6 +356,8 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenTargetNamed("weak");
 ```
 
 ## Contextual bindings & @paramNames
+
+The `@paramNames` decorator is used to access the names of the constructor arguments from a contextual constraint even when the code is compressed. The `constructor(katana, shuriken) { ...` becomes `constructor(a, b) { ...` after compression but thanks to `@paramNames` we can still refer to the design-time names `katana` and `shuriken`.
 ```
 interface IWeapon {}
 class Katana implements IWeapon { }
@@ -380,6 +382,7 @@ class Ninja implements INinja {
     }
 }
 ```
+
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
 
