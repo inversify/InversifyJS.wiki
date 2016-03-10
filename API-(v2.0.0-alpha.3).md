@@ -313,7 +313,7 @@ class Ninja implements INinja {
     }
 }
 ```
-We are binding `Katana` and `Shuriken` to `IWeapon` but a a tagged constraint is added to avoid `AMBIGUOUS_MATCH` errors:
+We are binding `Katana` and `Shuriken` to `IWeapon` but a `whenTargetTagged` constraint is added to avoid `AMBIGUOUS_MATCH` errors:
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
 kernel.bind<IWeapon>(weaponId).to(Katana).whenTargetTagged("canThrow", false);
@@ -321,6 +321,7 @@ kernel.bind<IWeapon>(weaponId).to(Shuriken).whenTargetTagged("canThrow", true);
 ```
 
 ## Named bindings
+We can use named bindings to fix `AMBIGUOUS_MATCH` errors when two or more concretions have been bound to the an abstraction. Notice how the constructor arguments of the `Ninja` class have been annotated using the `@named` decorator:
 ```
 interface IWeapon {}
 class Katana implements IWeapon { }
@@ -344,7 +345,7 @@ class Ninja implements INinja {
     }
 }
 ```
-
+We are binding `Katana` and `Shuriken` to `IWeapon` but a `whenTargetNamed` constraint is added to avoid `AMBIGUOUS_MATCH` errors:
 ```
 kernel.bind<INinja>("INinja").to(Ninja);
 kernel.bind<IWeapon>("IWeapon").to(Katana).whenTargetNamed("strong");
@@ -352,7 +353,6 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenTargetNamed("weak");
 ```
 
 ## Contextual bindings & @paramNames
-
 The `@paramNames` decorator is used to access the names of the constructor arguments from a contextual constraint even when the code is compressed. The `constructor(katana, shuriken) { ...` becomes `constructor(a, b) { ...` after compression but thanks to `@paramNames` we can still refer to the design-time names `katana` and `shuriken`.
 ```
 interface IWeapon {}
@@ -378,7 +378,7 @@ class Ninja implements INinja {
     }
 }
 ```
-
+We are binding `Katana` and `Shuriken` to `IWeapon` but a custom `when` constraint is added to avoid `AMBIGUOUS_MATCH` errors:
 ```
 kernel.bind<INinja>(ninjaId).to(Ninja);
 
