@@ -409,3 +409,13 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).when((request: IRequest) => {
     return request.target.name.equals("shuriken");
 });
 ```
+The target fields implement the `IQueryableString` interface to help you to create your custom constraints:
+```
+interface IQueryableString {
+  startsWith(searchString: string): boolean;
+  endsWith(searchString: string): boolean;
+  contains(searchString: string): boolean;
+  equals(compareString: string): boolean;
+  value(): string;
+}
+```
