@@ -94,10 +94,6 @@ kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 
 ## Injecting a class constructor
 ```
-kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
-```
-
-```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
 
@@ -115,7 +111,29 @@ class Ninja implements INinja {
 }
 ```
 
+```
+kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
+```
+
 ## Injecting a Factory
+```
+@inject("IKatana", "IShuriken")
+class Ninja implements INinja {
+
+    private _katana: IKatana;
+    private _shuriken: IShuriken;
+
+    public constructor(katanaFactory: IFactory<IKatana>, shuriken: IShuriken) {
+        this._katana = katanaFactory();
+        this._shuriken = shuriken;
+    }
+
+    public fight() { return this._katana.hit(); };
+    public sneak() { return this._shuriken.throw(); };
+
+}
+```
+
 ```
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context) => {
     return () => {
@@ -124,6 +142,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
 });
 ```
 
+## Auto factory
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -142,41 +161,11 @@ class Ninja implements INinja {
 }
 ```
 
-## Auto factory
 ```
 kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toAutoFactory<IKatana>();
 ```
 
-```
-@inject("IKatana", "IShuriken")
-class Ninja implements INinja {
-
-    private _katana: IKatana;
-    private _shuriken: IShuriken;
-
-    public constructor(katanaFactory: IFactory<IKatana>, shuriken: IShuriken) {
-        this._katana = katanaFactory();
-        this._shuriken = shuriken;
-    }
-
-    public fight() { return this._katana.hit(); };
-    public sneak() { return this._shuriken.throw(); };
-
-}
-```
-
 ## Injecting a Provider (async Factory)
-```
-kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
-    return () => {
-        return new Promise<IKatana>((resolve) => {
-            let katana = context.kernel.get<IKatana>("IKatana");
-            resolve(katana);
-        });
-    };
-});
-```
-
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -203,22 +192,18 @@ ninja.katanaProvider()
      .catch((e) => { console.log(e); });
 ```
 
-## Injecting a proxy
 ```
-kernel.bind<INinja>("INinja").to(Ninja);
-
-kernel.bind<IKatana>("IKatana").to(Katana).proxy((ninja) => {
-    let handler = {
-        apply: function(target, thisArgument, argumentsList) {
-            console.log(`Starting: ${performance.now()}`);
-            let result = target.apply(thisArgument, argumentsList);
-            console.log(`Finished: ${performance.now()}`);
-            return result;
-        }
+kernel.bind<IProvider<IKatana>>("IProvider<IKatana>").toProvider<IKatana>((context) => {
+    return () => {
+        return new Promise<IKatana>((resolve) => {
+            let katana = context.kernel.get<IKatana>("IKatana");
+            resolve(katana);
+        });
     };
-    return new Proxy(ninja, handler);
 });
 ```
+
+## Injecting a proxy
 
 ```
 interface IKatana {
@@ -243,6 +228,23 @@ class Ninja implements INinja {
     }
 }
 ```
+
+```
+kernel.bind<INinja>("INinja").to(Ninja);
+
+kernel.bind<IKatana>("IKatana").to(Katana).proxy((ninja) => {
+    let handler = {
+        apply: function(target, thisArgument, argumentsList) {
+            console.log(`Starting: ${performance.now()}`);
+            let result = target.apply(thisArgument, argumentsList);
+            console.log(`Finished: ${performance.now()}`);
+            return result;
+        }
+    };
+    return new Proxy(ninja, handler);
+});
+```
+
 ```
 let ninja = kernelget<INinja>();
 ninja.katana.use();
