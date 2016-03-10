@@ -96,6 +96,7 @@ kernel.bind<IKatana>("IKatana").toValue<IKatana>(new Katana());
 ```
 kernel.bind<INewable<IKatana>>("INewable<IKatana>").toConstructor<IKatana>(Katana);
 ```
+
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -122,6 +123,7 @@ kernel.bind<IFactory<IKatana>>("IFactory<IKatana>").toFactory<IKatana>((context)
     };
 });
 ```
+
 ```
 @inject("IKatana", "IShuriken")
 class Ninja implements INinja {
@@ -161,6 +163,7 @@ class Ninja implements INinja {
     public sneak() { return this._shuriken.throw(); };
 
 }
+```
 
 ## Injecting a Provider (async Factory)
 ```
