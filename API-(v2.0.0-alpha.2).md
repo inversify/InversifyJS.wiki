@@ -205,9 +205,51 @@ ninja.katanaProvider()
 
 ## Injecting a proxy
 ```
-Coming in 2.0.0 alpha.3
+kernel.bind<INinja>("INinja").to(Ninja);
+
+kernel.bind<IKatana>("IKatana").to(Katana).proxy((ninja) => {
+    let handler = {
+        apply: function(target, thisArgument, argumentsList) {
+            console.log(`Starting: ${performance.now()}`);
+            let result = target.apply(thisArgument, argumentsList);
+            console.log(`Finished: ${performance.now()}`);
+            return result;
+        }
+    };
+    return new Proxy(ninja, handler);
+});
 ```
 
+```
+interface IKatana {
+    use: () => void;
+}
+
+class Katana implements IKatana {
+    public use() {
+        console.log("Used Katana!");
+    }
+}
+
+interface INinja {
+    katana: IKatana;
+}
+
+@inject("IKatana")
+class Ninja implements INinja {
+    public katana: IKatana;
+    public constructor(katana: IKatana) {
+        this.katana = katana;
+    }
+}
+```
+```
+let ninja = kernelget<INinja>();
+ninja.katana.use();
+> Starting: 460495.88000000006
+> Used Katana!
+> Finished: 460496.585
+```
 ## Multi-injection
 ```
 Coming in 2.0.0 alpha.3
