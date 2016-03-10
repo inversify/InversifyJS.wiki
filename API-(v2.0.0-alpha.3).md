@@ -56,8 +56,8 @@ We recommend to do this in a file named `inversify.config.ts`. This is the only 
 ```
 import { Kernel } from "inversify";
 
-import { Ninja} from "./entities/ninja";
-import { Katana} from "./entities/katana";
+import { Ninja } from "./entities/ninja";
+import { Katana } from "./entities/katana";
 import { Shuriken} from "./entities/shuriken";
 
 var kernel = new Kernel();
@@ -337,6 +337,25 @@ We are binding `Katana` and `Shuriken` to `IWeapon` but a `whenTargetTagged` con
 kernel.bind<INinja>(ninjaId).to(Ninja);
 kernel.bind<IWeapon>(weaponId).to(Katana).whenTargetTagged("canThrow", false);
 kernel.bind<IWeapon>(weaponId).to(Shuriken).whenTargetTagged("canThrow", true);
+```
+
+## Create your own tag decorators
+```
+let throwable = tagged("canThrow", true);
+let notThrowable = tagged("canThrow", false);
+
+@inject("IWeapon", "IWeapon")
+class Ninja implements INinja {
+    public katana: IWeapon;
+    public shuriken: IWeapon;
+    public constructor(
+        @notThrowable katana: IWeapon,
+        @throwable shuriken: IWeapon
+    ) {
+        this.katana = katana;
+        this.shuriken = shuriken;
+    }
+}
 ```
 
 ## Named bindings
