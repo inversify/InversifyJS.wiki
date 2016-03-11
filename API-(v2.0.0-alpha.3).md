@@ -1,7 +1,7 @@
 > Please note: This version is a pre-release and is not ready for production use. Some of these APIs are not final and are subject to change.
 
 ## Basic injection
-
+Let’s take a look to the basic usage and APIs of InversifyJS:
 #### Step 1: Declare your interfaces
 ```
 interface INinja {
