@@ -100,7 +100,7 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 - **[ :white_check_mark:Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
 - **[ :white_check_mark:Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
-## 2.0-beta.1 - :construction_worker: WORK IN PROGRESS :construction_worker: 
+## [2.0-beta.1 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-beta.1)
 We will spend a few weeks to make `2.0-beta.1` production-ready.
 
 ## Long term plans
