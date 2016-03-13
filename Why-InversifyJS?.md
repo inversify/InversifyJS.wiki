@@ -2,7 +2,19 @@ There are many good reasons to use InversifyJS but we would like to highlight th
 
 ### 1. Real decoupling:
 
-Some JavaScript IoC containers out there declare the dependencies to be injected as the following:
+Some "old" JavaScript IoC container like the angular 1.x `$injector` have some problems:
+
+![](http://i.imgur.com/Y2lRw4N.png)
+
+[Source](https://angular.io/docs/ts/latest/guide/dependency-injection.html)
+
+InversifyJS solves these problems:
+
+- There is support for transient and singleton scope.
+- There are no namespace collisions thanks to tagged, named and contextual bindings.
+- It is a stand alone library.
+
+The newer JavaScript IoC containers out there declare the dependencies to be injected as the following:
 
     import Katana from "./entitites/katana";
     import Shuriken from "./entitites/shuriken";
