@@ -23,6 +23,6 @@ $ typings install bluebird
 After installing it add a reference to the `bluebird.d.ts` file and import it.
 
 ## Proxy
-Required only if you want to [inject a proxy](https://github.com/inversify/InversifyJS#injecting-a-proxy). Use [harmony-proxy]() as polyfill.
+Required only if you want to [inject a proxy](https://github.com/inversify/InversifyJS#injecting-a-proxy). Use [harmony-proxy](https://www.npmjs.com/package/harmony-proxy) as polyfill.
 
 **Warning** There is an issue at the moment with injection of Proxies. You can track the progress [here].(https://github.com/inversify/InversifyJS/issues/106#issuecomment-195925829).
