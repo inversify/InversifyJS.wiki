@@ -1,6 +1,6 @@
 InversifyJS requires a modern JavaScript engine with support for the [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), [Reflect (with metadata)](https://github.com/jonathandturner/decorators/blob/master/specs/metadata.md) and [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) objects. If your environment don't support one of these you will need to import a shim or polypill.
 
-## Reflect
+## Metadata Reflection API
 Required always. Use [reflect-metadata](https://www.npmjs.com/package/reflect-metadata) as polypill.
 ```
 $ npm install reflect-metadata
