@@ -3,7 +3,7 @@ This page has been created to make the contributors life easier.
 The internal architecture of InversifyJS is heavily influenced by [Ninject](https://github.com/ninject/Ninject). Being influenced does not mean that both architectures are identical. In fact, both architectures are quite different since C# and JavaScript are really different programming languages. However, the terms used to describe some elements of the library and the phases of resolution process are not that different.
 
 # The resolution process
-The InversifyJS performs **3 mandatory operations** before resolving a dependency: **annotation, planning & resolution**. 
+The InversifyJS performs **3 mandatory operations** before resolving a dependency: **annotation, planning, middleware, resolution & activation**. 
 
 In some cases there will be some **additional operations (middleware)**.
 
@@ -88,3 +88,8 @@ If we have configured some Middleware it will be executed just before the resolu
 The Plan is passed to an instance of the Resolver class. The Resolver will then proceed to resolve each of the dependencies in the Request tree starting with the leafs and finishing with the root request.
 
 The resolution process can be executed synchronously or asynchronously which can help to boost performance.
+
+### Activation Phase
+```
+// todo
+```
