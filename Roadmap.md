@@ -100,11 +100,25 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 - **[ :white_check_mark: Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
 - **[ :white_check_mark: Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
-## [2.0-beta.1 - :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-beta.1)
+## 2.0.0-alpha.4
+- Bug fixes
+
+## 2.0.0-alpha.5
+- Bug fixes
+
+## 2.0.0-alpha.6
+- Bug fixes
+
+## 2.0.0-alpha.7 - :construction_worker: WORK IN PROGRESS :construction_worker: 
+- [Add onActivation handler](https://github.com/inversify/InversifyJS/issues/124)
+- [Middleware support](https://github.com/inversify/InversifyJS/issues/121)
+- [Enhanced fuent binding syntax](https://github.com/inversify/InversifyJS/issues/116)
+
+## [2.0-beta.1](https://github.com/inversify/InversifyJS/milestones/2.0.0-beta.1)
 We will spend a few weeks to make `2.0-beta.1` production-ready.
 
 ## Long term plans
-After releasing 2.0 we will collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)).
+After releasing 2.0 we will collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)) or we could use the TypeScript compiler to generate all the metadata.
 
 Meanwhile we will work on:
 - **Performance**
