@@ -11,7 +11,7 @@ InversifyJS performs **3 mandatory operations** before resolving a dependency:
 - **Resolution**
 - **Activation (optional)**
 
-In some cases there will be some **additional operations (middleware)**.
+In some cases there will be some **additional operations (middleware & activation)**.
 
 The project's folder architecture groups the components that are related with one of the phases of the resolution process:
 ```
