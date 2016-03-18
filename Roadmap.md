@@ -100,13 +100,13 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 - **[ :white_check_mark: Auto factory #87](https://github.com/inversify/InversifyJS/issues/87)** 
 - **[ :white_check_mark: Interception #86](https://github.com/inversify/InversifyJS/issues/86)**
 
-## 2.0.0-alpha.4
+## 2.0.0-alpha.4 - :tada: RELEASED :tada:
 - Bug fixes
 
-## 2.0.0-alpha.5
+## 2.0.0-alpha.5 - :tada: RELEASED :tada:
 - Bug fixes
 
-## 2.0.0-alpha.6
+## 2.0.0-alpha.6 - :tada: RELEASED :tada:
 - Bug fixes
 
 ## 2.0.0-alpha.7 - :construction_worker: WORK IN PROGRESS :construction_worker: 
