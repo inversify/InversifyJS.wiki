@@ -70,8 +70,8 @@ The `contextLogger` will display something like the following in console when `I
             │   │   ├── target: { service: "IKatanaHandler", name: "handler", metadata: [] }
             │   │   └── childRequests: []
             │   └── 1
-            │       ├── service: "IWeapon"
-            │       ├── bindings: [{ runtimeIdentifier: Shuriken }]
+            │       ├── service: "IKatanaBlade"
+            │       ├── bindings: [{ runtimeIdentifier: KatanaBlade }]
             │       ├── target: { service: "IKatanaBlade", name: "blade", metadata: [] }
             │       └── childRequests: []
             └── 1
@@ -79,4 +79,13 @@ The `contextLogger` will display something like the following in console when `I
                 ├── bindings: [{ runtimeIdentifier: Shuriken }]
                 ├── target: { service: "IWeapon", name: "secondary", metadata: [{ key: "throwable", value: true }] }
                 └── childRequests: []
+```
+It should also include a simplified version:
+```
+└── plan
+    └── "INinja" => Ninja
+        ├── "IWeapon" => Katana
+        │   ├── "IKatanaHandler" => KatanaHandler
+        │   └── "IKatanaBalde" => KatanaBlade
+        └── "IWeapon" => Shuriken
 ```
