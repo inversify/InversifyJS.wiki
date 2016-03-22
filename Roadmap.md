@@ -110,9 +110,10 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 - Bug fixes
 
 ## 2.0.0-alpha.7 - :construction_worker: WORK IN PROGRESS :construction_worker: 
-- [Add onActivation handler](https://github.com/inversify/InversifyJS/issues/124)
-- [Middleware support](https://github.com/inversify/InversifyJS/issues/121)
-- [Enhanced fuent binding syntax](https://github.com/inversify/InversifyJS/issues/116)
+- [:white_check_mark: Add onActivation handler](https://github.com/inversify/InversifyJS/issues/124)
+- [:white_check_mark: Middleware support](https://github.com/inversify/InversifyJS/issues/121)
+- [Enhanced fluent binding syntax](https://github.com/inversify/InversifyJS/issues/116)
+- [Support for Tokens, Strings and Classes](https://github.com/inversify/InversifyJS/issues/136)
 
 ## [2.0-beta.1](https://github.com/inversify/InversifyJS/milestones/2.0.0-beta.1)
 We will spend a few weeks to make `2.0-beta.1` production-ready.
