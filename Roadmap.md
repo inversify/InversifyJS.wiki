@@ -1,7 +1,7 @@
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
 ## [2.0.0-alpha.0 - :tada: RELEASED :tada: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-alpha.0)
-- **Change folder structure to allow the project to grow with ease**. At the moment all source files are in one folder but it will soon change to some subfolders.
+-  :white_check_mark: **Change folder structure to allow the project to grow with ease**. At the moment all source files are in one folder but it will soon change to some subfolders.
 - **[ :white_check_mark: Initial implementation of the activation process #80](https://github.com/inversify/InversifyJS/issues/80)**. Before we can inject we need to add some metadata, this metadata is created during the activation process and includes classes like [`Metadata`](https://github.com/remojansen/InversifyJS/blob/master/src/activation/metadata.ts) and [`Target`](target.ts).
 - **[ :white_check_mark: Initial implementation of the planning process #81](https://github.com/inversify/InversifyJS/issues/81)**. After metadata has been generated InversifyJS creates a resolution plan for the dependencies.
 - **[ :white_check_mark: Initial implementation of the resolution process #82](https://github.com/inversify/InversifyJS/issues/82)**. Once the resolution plan has been created we just need to execute it to obtain a dependency.
@@ -109,11 +109,11 @@ kernel.bind<IWeapon>("IWeapon").to(Shuriken).whenNamed("secondary");
 ## 2.0.0-alpha.6 - :tada: RELEASED :tada:
 - :white_check_mark: Bug fixes
 
-## 2.0.0-alpha.7 - :construction_worker: WORK IN PROGRESS :construction_worker: 
+## 2.0.0-alpha.8 - :construction_worker: WORK IN PROGRESS :construction_worker: 
 - [:white_check_mark: Add onActivation handler](https://github.com/inversify/InversifyJS/issues/124)
 - [:white_check_mark: Middleware support](https://github.com/inversify/InversifyJS/issues/121)
 - [:white_check_mark: Enhanced fluent binding syntax](https://github.com/inversify/InversifyJS/issues/116)
-- [Support for Tokens, Strings and Classes](https://github.com/inversify/InversifyJS/issues/136)
+- [:white_check_mark: Support for Tokens, Strings and Classes](https://github.com/inversify/InversifyJS/issues/136)
 - [:white_check_mark: Create es2015 ready build](https://github.com/inversify/InversifyJS/issues/138)
 
 ## [2.0-beta.1](https://github.com/inversify/InversifyJS/milestones/2.0.0-beta.1)
