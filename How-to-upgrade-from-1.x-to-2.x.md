@@ -14,7 +14,7 @@ kernel.bind(new TypeBinding<FooInterface>("FooInterface", Foo, BindingScopeEnum.
 ```
 The 2.x binding syntax looks as follows:
 ```ts
-kernel.bind<X>("X").to().inTransientScope()
+kernel.bind<FooInterface>("FooInterface").to(Foo).inTransientScope()
 ```
 ### Resolution syntax
 The 1.x `kernel.resolve<T>(identifier: string)` method is now `kernel.get<T>(identifier: string)` 2.x.
