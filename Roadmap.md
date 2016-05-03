@@ -9,8 +9,16 @@ Meanwhile we will work on:
 - **Documentation & Examples**
 - **Development tools**
 
+## [2.1.0-beta.1 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
+- [@provide support](https://github.com/inversify/InversifyJS/issues/190)
+- [Property injection support](https://github.com/inversify/InversifyJS/issues/189)
+- [Add support for typings field in package.json](https://github.com/inversify/InversifyJS/issues/186)
+
 ## [2.0.0-rc.1 :construction_worker: WORK IN PROGRESS :construction_worker: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-rc.1)
 We will spend a few weeks to make `2.0.0-beta.1` production ready.
+
+## 2.0.0-beta.2 - :tada: RELEASED :tada:
+![](https://cloud.githubusercontent.com/assets/10656223/14905158/fe6a2bda-0da5-11e6-80d7-7f911f3a1dad.png)
 
 ## [2.0.0-beta.1 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/issues?q=milestone%3A2.0.0-beta.1) 
 We will spend a few weeks to make `2.0.0-beta.1` release candidate ready.
@@ -21,6 +29,9 @@ We will spend a few weeks to make `2.0.0-beta.1` release candidate ready.
 - [:white_check_mark: Enhanced fluent binding syntax](https://github.com/inversify/InversifyJS/issues/116)
 - [:white_check_mark: Support for Tokens, Strings and Classes](https://github.com/inversify/InversifyJS/issues/136)
 - [:white_check_mark: Create es2015 ready build](https://github.com/inversify/InversifyJS/issues/138)
+
+## 2.0.0-alpha.7 - :tada: RELEASED :tada:
+- :white_check_mark: Bug fixes
 
 ## [2.0.0-alpha.6 - :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/issues?q=milestone%3A2.0.0-beta.1)
 - :white_check_mark: Bug fixes
