@@ -15,7 +15,7 @@ kernel.bind<T>("T").to(T).withCache({ stdTTL: 100, checkperiod: 120 });
 - Middleware: contextLogger
 
 Consider the following object composition:
-```
+```ts
 interface IKatanaBlade {}
 class KatanaBlade implements IKatanaBlade {}
 
@@ -57,7 +57,7 @@ class Ninja implements INinja {
 }
 ```
 The `contextLogger` will display something like the following in console when `INinja` is resolved:
-```
+```ts
 └── plan
     ├── parentContext
     └── rootRequest
@@ -87,7 +87,7 @@ The `contextLogger` will display something like the following in console when `I
                 └── childRequests: []
 ```
 It should also include a simplified version:
-```
+```ts
 └── plan
     └── "INinja" => Ninja
         ├── "IWeapon" => Katana
