@@ -1,6 +1,12 @@
 Here you can find some ideas that might be implemented in the future:
 
 - [Development tool to dump-resolve all dependencies in production](https://github.com/inversify/InversifyJS/issues/59#issuecomment-193764313).
+- Better caching for Node.js apps. 
+```ts
+let kernel = new Kernel();
+kernel.applyCacheProvider();
+kernel.bind<T>("T").to(T).withCache({ stdTTL: 100, checkperiod: 120 });
+```
 - Browser extension to debug resolution plan and injected dependencies.
 - Performance audit using [flame charts](https://www.npmjs.com/package/0x).
 - [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) scope.
