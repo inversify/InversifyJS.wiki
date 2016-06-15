@@ -10,17 +10,17 @@ Meanwhile we will work on:
 - **Development tools**
 
 ## [2.1.0-beta.1 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
-- [@provide support](https://github.com/inversify/InversifyJS/issues/190)
-- [Add support for typings field in package.json](https://github.com/inversify/InversifyJS/issues/186)
+
 
 ## [2.0.0-rc.1 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-rc.1)
-We will spend a few weeks to make `2.0.0-beta.1` production ready.
 
-## [2.0.0-beta.3 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
-- [Property injection support](https://github.com/inversify/InversifyJS/issues/189)
-
-## 2.0.0-beta.2 - :tada: RELEASED :tada:
-![](https://cloud.githubusercontent.com/assets/10656223/14905158/fe6a2bda-0da5-11e6-80d7-7f911f3a1dad.png)
+## [2.0.0-beta.8 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.8)
+## [2.0.0-beta.7 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.7)
+## [2.0.0-beta.6 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.6)
+## [2.0.0-beta.5 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.5)
+## [2.0.0-beta.4 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.4)
+## [2.0.0-beta.3 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.3)
+## [2.0.0-beta.2 - :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.2)
 
 ## [2.0.0-beta.1 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/issues?q=milestone%3A2.0.0-beta.1) 
 We will spend a few weeks to make `2.0.0-beta.1` release candidate ready.
