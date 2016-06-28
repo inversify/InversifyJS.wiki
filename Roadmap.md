@@ -1,7 +1,7 @@
 > **NOTE**: This is just s roadmap, final APIs will probably be different and some of the items in the roadmap may never be implemented.
 
 ## Long term plans
-After releasing 2.0 we will collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)) or we could use the TypeScript compiler to generate all the metadata.
+We want to collect feedback to identify the need for new features. We are also going to keep an eye on TypeScript releases because it is possible that in the future we could remove the need for some manual steps (e.g. [removing `@ParamNames`](https://github.com/Microsoft/TypeScript/issues/4905)) or we could use the TypeScript compiler to generate all the metadata.
 
 Meanwhile we will work on:
 - **Performance**
@@ -9,11 +9,29 @@ Meanwhile we will work on:
 - **Documentation & Examples**
 - **Development tools**
 
-## [2.1.0-beta.1 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
+## [3.0.0](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
+- Use TypeScript 2.0
+- #248 Use async/await for provider injection
+- #193 Consider using non-nullable types
 
+## [2.x](https://github.com/inversify/InversifyJS/milestones/2.x)
+- #265 Managing examples discussion
+- #74 Knockout.js example
+- #73 Ember.js exmaple
 
-## [2.0.0-rc.1 :hourglass_flowing_sand: COMING SOON :hourglass_flowing_sand: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-rc.1)
+## [2.2.0](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
+- #218 More advanced scope support
 
+## [2.1.0](https://github.com/inversify/InversifyJS/milestones/2.1.0-beta.1)
+- #279 withNamedDefault 2.x enhancement
+- #199 ability to create ChildKernels
+
+## [2.0.0](https://github.com/inversify/InversifyJS/milestones/2.0.0)
+- #256 2.0.0 Release
+- #234 2.0.0 Website
+- #215 inversify-devtools
+
+## [2.0.0-rc.1 :tada: RELEASED :tada: ](https://github.com/inversify/InversifyJS/milestones/2.0.0-rc.1)
 ## [2.0.0-beta.8 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.8)
 ## [2.0.0-beta.7 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.7)
 ## [2.0.0-beta.6 :tada: RELEASED :tada:](https://github.com/inversify/InversifyJS/releases/tag/2.0.0-beta.6)
