@@ -8,6 +8,5 @@ kernel.applyCacheProvider();
 kernel.bind<T>("T").to(T).withCache({ stdTTL: 100, checkperiod: 120 });
 ```
 - Performance audit using [flame charts](https://www.npmjs.com/package/0x).
-- [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) scope.
-- [Request](https://github.com/inversify/InversifyJS/blob/master/src/planning/request.ts) scope this could be an additional way to support a [hierarchical dependency injection system](https://angular.io/docs/ts/latest/guide/hierarchical-dependency-injection.html).
+- [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) & Request scope 
 - Compiler generated metadata.
